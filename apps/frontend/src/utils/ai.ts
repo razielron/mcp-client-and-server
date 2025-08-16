@@ -86,6 +86,7 @@ export const genAIResponse = createServerFn({ method: "POST", response: "raw" })
 
     const filteredMessages = filterValidMessages(data.messages);
     const tools = await getTools();
+    console.log(JSON.stringify({ tools }));
 
     try {
       const result = await generateAIResponseStream(filteredMessages, tools as ToolSet);

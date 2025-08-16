@@ -13,13 +13,11 @@ import { fetchGuitars } from "./apis";
 // 3. Store the client instance in the mcpClient variable
 
 // TODO: PHASE 1.1 - Implement the getProducts tool
-// Requirements:
-// 1. Create a tool using the 'tool' function with description "Get all products from the database"
-// 2. Define input validation using Zod:
-//    - Use z.object() to define the parameter structure
-//    - Since this tool doesn't need parameters, use an empty object
-// 3. The tool should be async and handle any potential errors
-// 4. Store the tool in the getProducts constant
+const getProducts = tool({
+  description: "Get all products from the database",
+  parameters: z.object({}),
+  execute: async () => await fetchGuitars(),
+});
 
 const recommendGuitar = tool({
   description: "Use this tool to recommend a guitar to the user",
@@ -29,13 +27,9 @@ const recommendGuitar = tool({
 });
 
 // TODO: PHASE 1.2 - Implement the getTools function
-// Requirements:
-// 1. Return an object that combines:
-//    - The tools from the MCP client
-//    - The local tools (getProducts and recommendGuitar)
-// 2. The function should handle any potential errors
 export default async function getTools() {
   return {
+    getProducts,
     recommendGuitar,
   };
 }
